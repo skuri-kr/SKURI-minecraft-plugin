@@ -110,6 +110,6 @@ public class ServerStatusService {
         if (springBridgeConfig.serverVersion() != null && !springBridgeConfig.serverVersion().isBlank()) {
             return springBridgeConfig.serverVersion();
         }
-        return server.getBukkitVersion();
+        return server.getMinecraftVersion();
     }
 }
