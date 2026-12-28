@@ -32,8 +32,8 @@ public class WhitelistManager {
     }
 
     public void activateProtection() {
-        server.setWhitelist(true);
-        plugin.getLogger().info("[Whitelist] Spring bridge protection enabled.");
+        server.setWhitelist(false);
+        plugin.getLogger().info("[Whitelist] Spring bridge protection enabled. Bukkit whitelist is disabled.");
     }
 
     public boolean isBridgeReady() {

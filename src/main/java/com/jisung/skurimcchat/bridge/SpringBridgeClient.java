@@ -287,18 +287,18 @@ public class SpringBridgeClient {
                 case "WHITELIST_SNAPSHOT" -> {
                     SpringBridgeModels.WhitelistSnapshot snapshot =
                             objectMapper.readValue(data, SpringBridgeModels.WhitelistSnapshot.class);
-                    runOnMainThreadAndWait(() -> listener.onWhitelistSnapshot(snapshot));
+                    listener.onWhitelistSnapshot(snapshot);
                     initialSnapshotLatch.countDown();
                 }
                 case "WHITELIST_UPSERT" -> {
                     SpringBridgeModels.WhitelistEntry entry =
                             objectMapper.readValue(data, SpringBridgeModels.WhitelistEntry.class);
-                    runOnMainThreadAndWait(() -> listener.onWhitelistUpsert(entry));
+                    listener.onWhitelistUpsert(entry);
                 }
                 case "WHITELIST_REMOVE" -> {
                     SpringBridgeModels.WhitelistEntry entry =
                             objectMapper.readValue(data, SpringBridgeModels.WhitelistEntry.class);
-                    runOnMainThreadAndWait(() -> listener.onWhitelistRemove(entry));
+                    listener.onWhitelistRemove(entry);
                 }
                 case "HEARTBEAT" -> {
                     // no-op
