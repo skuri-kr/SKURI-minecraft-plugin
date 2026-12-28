@@ -7,6 +7,7 @@ import com.jisung.skurimcchat.bridge.SpringBridgeEventDispatcher;
 import com.jisung.skurimcchat.listener.ChatListener;
 import com.jisung.skurimcchat.listener.DeathListener;
 import com.jisung.skurimcchat.listener.FrozenPlayerChatListener;
+import com.jisung.skurimcchat.listener.NetherRoofRescue;
 import com.jisung.skurimcchat.listener.PlayerConnectionListener;
 import com.jisung.skurimcchat.listener.TerrorPreventionListener;
 import com.jisung.skurimcchat.restriction.FrozenPlayerManager;
@@ -109,6 +110,11 @@ public final class Skurimcchat extends JavaPlugin {
         getServer().getPluginManager().registerEvents(frozenPlayerChatListener, this);
         getServer().getPluginManager().registerEvents(frozenPlayerRestrictionListener, this);
         getServer().getPluginManager().registerEvents(terrorPreventionListener, this);
+
+        NetherRoofRescue rescue = new NetherRoofRescue(playerVerificationService, whitelistManager, frozenPlayerManager);
+        getCommand("resque").setExecutor(rescue);
+        getServer().getPluginManager().registerEvents(rescue, this);
+        getServer().getScheduler().runTaskTimer(this, () -> rescue.checkPlayers(getServer()), 1L, 1L);
 
         // Send startup message
         chatService.sendServerSystemMessage("스쿠리 마인크래프트 서버가 열렸어요.", "STARTUP");

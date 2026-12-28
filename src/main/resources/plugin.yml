@@ -2,3 +2,7 @@ name: skurimcchat
 version: '${version}'
 main: com.jisung.skurimcchat.Skurimcchat
 api-version: '26.1.2'
+commands:
+  resque:
+    description: 네더 천장에 갇힌 BE 플레이어를 오버월드 스폰으로 이동합니다.
+    usage: /resque
