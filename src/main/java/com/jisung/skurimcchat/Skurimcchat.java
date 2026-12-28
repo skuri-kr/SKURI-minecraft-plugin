@@ -4,6 +4,7 @@ import com.jisung.skurimcchat.bridge.MinecraftIdentityResolver;
 import com.jisung.skurimcchat.bridge.SpringBridgeClient;
 import com.jisung.skurimcchat.bridge.SpringBridgeConfig;
 import com.jisung.skurimcchat.bridge.SpringBridgeEventDispatcher;
+import com.jisung.skurimcchat.listener.AdvancementListener;
 import com.jisung.skurimcchat.listener.ChatListener;
 import com.jisung.skurimcchat.listener.DeathListener;
 import com.jisung.skurimcchat.listener.FrozenPlayerChatListener;
@@ -107,6 +108,7 @@ public final class Skurimcchat extends JavaPlugin {
         getServer().getPluginManager().registerEvents(chatListener, this);
         getServer().getPluginManager().registerEvents(playerConnectionListener, this);
         getServer().getPluginManager().registerEvents(deathListener, this);
+        getServer().getPluginManager().registerEvents(new AdvancementListener(chatService, frozenPlayerManager), this);
         getServer().getPluginManager().registerEvents(frozenPlayerChatListener, this);
         getServer().getPluginManager().registerEvents(frozenPlayerRestrictionListener, this);
         getServer().getPluginManager().registerEvents(terrorPreventionListener, this);
